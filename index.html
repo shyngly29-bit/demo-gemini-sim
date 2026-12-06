@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -31,6 +31,7 @@
     <a href="#sim" data-nav="sim">Симулятор</a>
     <a href="#idea" data-nav="idea">Идея</a>
     <a href="#author" data-nav="author">Автор</a>
+    <a href="#order" data-nav="order" class="nav-order">Тапсырыс</a>
   </nav>
 </header>
 
@@ -38,19 +39,19 @@
   <!-- 0. Hero -->
   <section id="hero" class="hero" data-ch="0" data-side="l">
     <div class="hero-text">
-      <p class="hero-name reveal">Сіздің <b>аты-жөніңіз</b></p>
+      <p class="hero-badge reveal"><span>Интерактивті демо</span> сіздің сайтыңыз осындай болады</p>
       <h1 class="reveal">Сабақ симуляторын <em>Gemini</em>-мен жасау</h1>
-      <p class="lead reveal">Көркем еңбек мұғалімі ChatGPT-да промпт жазып, Gemini Canvas-та интерактивті HTML-симулятор жасайды. Бағдарламалау тілін білу міндетті емес.</p>
+      <p class="lead reveal">Жасанды интеллект көмегімен сабағыңызды оқушылар қызығатын интерактивті тәжірибеге айналдырыңыз. Бағдарламалау тілін білу міндетті емес.</p>
       <div class="cta reveal">
-        <a class="btn" href="#problem">Жобамен танысу</a>
-        <a class="btn ghost" href="#sim">Симуляторды көру</a>
+        <a class="btn" href="#sim">Симуляторды сынау</a>
+        <a class="btn ghost" href="#order">Осындай сайтқа тапсырыс беру</a>
       </div>
       <p class="hero-role reveal">Санат · еңбек өтілі</p>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="halo"></div>
       <svg class="stroke" viewBox="0 0 600 220"><path d="M20 160 C 140 40, 260 210, 380 90 S 560 60, 585 120" /></svg>
-      <div class="artist ph-photo"><svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="46" r="26"/><path d="M14 136c4-30 22-48 46-48s42 18 46 48z"/></svg><span>Сіздің фотоңыз</span></div>
+      <img class="artist" src="img/teacher-cutout.webp" alt="" width="900" height="1125" fetchpriority="high">
       <span class="tag t1">Идея</span><span class="tag t2">Промпт</span><span class="tag t3">HTML</span>
     </div>
     <p class="scroll-hint" aria-hidden="true">Айналдырыңыз</p>
@@ -209,7 +210,7 @@
   <!-- 9. Практический симулятор -->
   <section id="sim" class="sec sim-sec" data-ch="9" data-side="l">
     <div class="panel sim" id="simRoot" aria-live="polite">
-      <span class="num">Демо симулятор</span>
+      <span class="num">Өзіңіз байқап көріңіз</span>
       <h2>Түстерді араластыру</h2>
       <p class="sim-disclaimer">Оқу мақсатындағы шартты модель (қызыл–сары–көк түс шеңбері). Нақты бояулар пигментке қарай басқаша араласуы мүмкін.</p>
       <ol class="sim-steps" aria-label="Кезеңдер"><li>Таңдау</li><li>Араластыру</li><li>Анықтау</li><li>Түсіндіру</li><li>Нәтиже</li></ol>
@@ -262,7 +263,7 @@
   <!-- Автор -->
   <section id="author" class="author">
     <div class="author-card reveal">
-      <div class="ph-photo author-ph" role="img" aria-label="Автордың фотосы осында болады"><svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="46" r="26"/><path d="M14 136c4-30 22-48 46-48s42 18 46 48z"/></svg><span>Сіздің фотоңыз</span></div>
+      <figure class="author-fig"><img src="img/teacher-studio.jpg" alt="Демо: шеберханадағы мұғалім (ЖИ жасаған кейіпкер)" width="900" height="1125" loading="lazy"><figcaption>Демо фото: ЖИ жасаған кейіпкер. Сіздің сайтыңызда — сіздің фотоңыз.</figcaption></figure>
       <div>
         <span class="num">Авторы</span>
         <h2>Сіздің аты-жөніңіз</h2>
@@ -275,8 +276,22 @@
       </div>
     </div>
   </section>
-</main>
 
+  <!-- Заказ такого сайта (демо-версия для портфолио) -->
+  <section id="order" class="order">
+    <div class="order-card reveal">
+      <span class="num">Тапсырыс</span>
+      <h2>Сіздің пәніңізге де <em>осындай сайт</em> жасаймыз</h2>
+      <ul class="order-list">
+        <li>Сіздің фотоңыз, аты-жөніңіз және жетістіктеріңіз</li>
+        <li>Пәніңізге арналған 3D-сахна және жұмыс істейтін симулятор</li>
+        <li>Педагогикалық оқуларға арналған презентация мен баяндама мәтіні</li>
+      </ul>
+      <div class="cta"><a class="btn gold" href="https://instagram.com/dial_project_" target="_blank" rel="noopener">Instagram-да жазу</a><a class="btn ghost light" href="#sim">Симуляторды сынау</a></div>
+    </div>
+  </section>
+</main>
+<a class="fab" href="https://instagram.com/dial_project_" target="_blank" rel="noopener" aria-label="Осындай сайтқа тапсырыс беру (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2"/></svg><span>Тапсырыс беру</span></a>
 <footer class="foot">Демо-нұсқа · ЖИ жасаған кодты мұғалім міндетті түрде тексереді</footer>
 
 <!-- Модальное окно: полный промпт -->
@@ -315,7 +330,7 @@
   </div>
 </div>
 
-<script type="module" src="sim.js?v=7"></script>
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="sim.js?v=9"></script>
+<script type="module" src="app.js?v=9"></script>
 </body>
 </html>

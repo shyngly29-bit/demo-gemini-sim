@@ -18,7 +18,12 @@ document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', asyn
   catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Ctrl+C басыңыз'; }
   setTimeout(() => (b.textContent = 'Көшіру'), 2000);
 }));
-const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+// Плавная прокрутка к якорям через JS (CSS scroll-behavior ломает расчёты ScrollTrigger)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+  e.preventDefault(); scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: reduce ? 'auto' : 'smooth' }); history.replaceState(null, '', a.getAttribute('href'));
+});const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
 burger.addEventListener('click', () => { const o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', o); menu.classList.toggle('open', o); });
 navLinks.forEach(a => a.addEventListener('click', () => { burger.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); }));
 
@@ -74,7 +79,7 @@ function initGsap() {
     .from('.tag', { scale: .6, opacity: 0, duration: .6, stagger: .12, ease: 'back.out(2)' }, .5);
   const sp = document.querySelector('.stroke path'), len = sp.getTotalLength();
   g.fromTo(sp, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.8, delay: .4, ease: 'power2.inOut' });
-  document.querySelectorAll('.idea .reveal, .author .reveal').forEach((el, i) => g.to(el, { opacity: 1, y: 0, duration: .8, delay: (i % 3) * .08, ease: 'power3.out',
+  document.querySelectorAll('.idea .reveal, .author .reveal, .order .reveal').forEach((el, i) => g.to(el, { opacity: 1, y: 0, duration: .8, delay: (i % 3) * .08, ease: 'power3.out',
     scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' } }));
   document.querySelectorAll('.sec .panel').forEach(p => {
     g.from(p.children, { opacity: 0, y: 22, duration: .6, stagger: .06, ease: 'power2.out',
